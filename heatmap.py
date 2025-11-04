@@ -45,7 +45,6 @@ all_counties_geo = {feat["properties"]["NAME"] for feat in geojson["features"]}
 all_counties_df = pd.DataFrame({"County": list(all_counties_geo)})
 
 df_full = pd.merge(all_counties_df, df[["County", "Value"]], on="County", how="left")
-
 df_full["Value"] = df_full["Value"].fillna(0)
 
 print(f"Expanded to {len(df_full)} counties (all Ohio)")
